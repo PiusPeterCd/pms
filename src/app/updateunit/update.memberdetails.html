@@ -1,7 +1,5 @@
 <div style="min-width: 400px;">
-    <h2 style="text-align: center;
-    font-size: 23px;
-    color: purple;" mat-dialog-title>{{heading}}</h2>
+    <h2 mat-dialog-title>{{heading}}</h2>
     <mat-dialog-content style="width: 100%;">
         <mat-stepper [linear]="false" #stepper>
             <mat-step [stepControl]="firstFormGroup" [editable]="true">
@@ -194,7 +192,7 @@
           </mat-stepper>
     </mat-dialog-content>
     <mat-dialog-actions>
-      <button style="margin-left:20px" mat-button cdkFocusInitial (click)="onNoClick()">Save</button>
-      <button mat-button [mat-dialog-close] >cancel</button>
+    <button class="dialog-primary" mat-raised-button cdkFocusInitial (click)="onNoClick()">Save</button>
+    <button class="dialog-secondary" mat-button [mat-dialog-close]>Cancel</button>
     </mat-dialog-actions>
     </div>

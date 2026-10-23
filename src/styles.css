@@ -2,3 +2,46 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.update-dialog-panel .mat-mdc-dialog-surface {
+	overflow: hidden;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 12px 36px rgba(31, 41, 55, 0.2);
+}
+
+.update-dialog-panel [mat-dialog-title] {
+	margin: 0;
+	padding: 20px 24px 14px;
+	border-bottom: 3px solid #d96f2e;
+	color: #2f6b40;
+	font-size: 21px;
+	font-weight: 700;
+	text-align: left;
+}
+
+.update-dialog-panel [mat-dialog-content] {
+	padding: 30px 24px 20px;
+}
+
+.update-dialog-panel [mat-dialog-actions] {
+	gap: 10px;
+	padding: 12px 24px 20px;
+}
+
+.update-dialog-panel .dialog-primary {
+	--mdc-protected-button-container-color: #2f6b40;
+	--mdc-protected-button-label-text-color: #fff;
+	--mat-protected-button-state-layer-color: #fff;
+}
+
+.update-dialog-panel .dialog-danger {
+	--mdc-protected-button-container-color: #b42318;
+	--mdc-protected-button-label-text-color: #fff;
+	--mat-protected-button-state-layer-color: #fff;
+}
+
+.update-dialog-panel .dialog-secondary {
+	border: 1px solid #cbd5cf;
+	color: #2f6b40;
+}

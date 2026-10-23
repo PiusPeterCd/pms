@@ -19,6 +19,8 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class FamilyComponent {
   family: any = { members: [] };
+  activeMembers: any[] = [];
+  inactiveMembers: any[] = [];
   id: string = '';
 
   constructor(private apiservice: ApiService, private route: ActivatedRoute) {}
@@ -41,7 +43,19 @@ export class FamilyComponent {
 
       this.apiservice.getFamilyMembers(this.id).subscribe((membersResponse: any) => {
         this.family.members = Array.isArray(membersResponse) ? membersResponse : [];
+        this.activeMembers = this.family.members.filter((member: any) => String(member.status) === '1');
+        this.inactiveMembers = this.family.members.filter((member: any) => String(member.status) !== '1');
       });
     });
+  }
+
+  getMemberStatusLabel(status: string | number | null | undefined): string {
+    switch (String(status)) {
+      case '1': return 'Active';
+      case '2': return 'Inactive: Death';
+      case '3': return 'Inactive: Marriage';
+      case '4': return 'Inactive: Transfer';
+      default: return 'Inactive';
+    }
   }
 }

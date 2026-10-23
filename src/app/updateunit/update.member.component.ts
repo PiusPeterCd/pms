@@ -73,7 +73,8 @@ export interface DialogData {
     }
      onUpdate(element: any): void {
         const dialogRef = this.dialog.open(UpdateDetailsDialog, {
-         data:element
+         data: element,
+         panelClass: 'update-dialog-panel'
         });
         dialogRef.afterClosed().subscribe(() => {
           this.apiservice.getFamilyMembers(this.id).subscribe((response:any) => {
@@ -90,7 +91,8 @@ export interface DialogData {
         newmember.unitid=id.slice(0, 3)
         newmember.id=id+''+(this.members.length+1)
         const dialogRef = this.dialog.open(UpdateDetailsDialog, {
-         data:newmember
+         data: newmember,
+         panelClass: 'update-dialog-panel'
         });
 
     dialogRef.afterClosed().subscribe(() => {

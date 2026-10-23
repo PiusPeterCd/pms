@@ -19,6 +19,7 @@ export interface DialogData {
 @Component({
     selector: 'update-family-dialog',
     templateUrl: 'update.family.component.html',
+    styleUrl: 'update.family.component.css',
     standalone: true,
     providers:[CommonService,ApiService],
     imports: [

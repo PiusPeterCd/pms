@@ -1,3 +1,68 @@
 .mat-mdc-form-field{
     width: 100%;
 }
+
+.update-page {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 12px;
+    background: #f5f7f2;
+}
+
+.update-card {
+    align-self: start;
+    min-height: 0;
+    padding: 6px 10px;
+    border: 1px solid #e1e8df;
+    border-left: 5px solid #d96f2e;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.update-card mat-card-header {
+    min-height: 0;
+    padding: 0;
+}
+
+.update-card mat-card-title {
+    margin: 0;
+    color: #2f6b40;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.update-card mat-card-subtitle {
+    margin: 0;
+    color: #667085;
+}
+
+.update-card mat-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 4px 0 0;
+}
+
+.update-action {
+    --mdc-protected-button-container-color: #2f6b40;
+    --mdc-protected-button-label-text-color: #fff;
+    --mat-protected-button-state-layer-color: #fff;
+    text-decoration: none;
+}
+
+.update-danger {
+    --mdc-protected-button-container-color: #b42318;
+    --mdc-protected-button-label-text-color: #fff;
+    --mat-protected-button-state-layer-color: #fff;
+}
+
+@media (max-width: 600px) {
+    .update-page {
+        padding: 10px;
+    }
+}

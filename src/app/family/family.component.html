@@ -11,7 +11,7 @@
   <section class="family-summary" aria-label="Family summary">
     <div class="summary-item">
       <mat-icon>people</mat-icon>
-      <div><span class="summary-label">Members</span><strong>{{ family?.members?.length || 0 }}</strong></div>
+      <div><span class="summary-label">Active Members</span><strong>{{ activeMembers.length }}</strong></div>
     </div>
     <div class="summary-item">
       <mat-icon>event</mat-icon>
@@ -29,13 +29,13 @@
         <p class="eyebrow">Household records</p>
         <h2><mat-icon>groups</mat-icon> Family Members</h2>
       </div>
-      <span class="member-count">{{ family?.members?.length || 0 }} total</span>
+      <span class="member-count">{{ activeMembers.length }} active / {{ inactiveMembers.length }} inactive</span>
     </div>
 
     <mat-tab-group class="family-tabs">
       <mat-tab label="Basic Info">
         <div class="member-list">
-          @for (item of family?.members ?? []; track item) {
+          @for (item of activeMembers; track item.id) {
             <article class="member-card">
               <img class="member-photo" src="/assets/photo.jpg" alt="Member profile">
               <div class="member-details">
@@ -56,7 +56,7 @@
 
       <mat-tab label="Parish Records">
         <div class="record-list">
-          @for (item of family?.members ?? []; track item) {
+          @for (item of activeMembers; track item.id) {
             <article class="record-card">
               <h3>{{ item.name }}</h3>
               <div class="record-grid">
@@ -83,7 +83,7 @@
 
       <mat-tab label="Other Info">
         <div class="record-list">
-          @for (item of family?.members ?? []; track item) {
+          @for (item of activeMembers; track item.id) {
             <article class="record-card">
               <h3>{{ item.name }}</h3>
               <div class="record-grid">
@@ -93,6 +93,43 @@
             </article>
           } @empty {
             <p class="empty-state">No additional information has been recorded.</p>
+          }
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Inactive Members ({{ inactiveMembers.length }})">
+        <div class="record-list">
+          @for (item of inactiveMembers; track item.id) {
+            <article class="record-card">
+              <h3>{{ item.name || 'Unnamed member' }} <span class="muted">ID {{ item.id || 'Not recorded' }}</span></h3>
+              <div class="detail-grid">
+                <div><span class="label">Status</span>{{ getMemberStatusLabel(item.status) }}</div>
+                <div><span class="label">Unit ID</span>{{ item.unitid || 'Not recorded' }}</div>
+                <div><span class="label">Family ID</span>{{ item.familyid || 'Not recorded' }}</div>
+                <div><span class="label">Date of birth</span>{{ item.dob || 'Not recorded' }}</div>
+                <div><span class="label">Gender</span>{{ item.gender || 'Not recorded' }}</div>
+                <div><span class="label">Contact</span>{{ item.phone || 'Not recorded' }}<span class="muted">{{ item.mail || 'No email recorded' }}</span></div>
+                <div><span class="label">Parents</span>{{ item.father || 'Not recorded' }} / {{ item.mother || 'Not recorded' }}</div>
+                <div><span class="label">Baptism</span>{{ item.baptized_date || 'Not recorded' }}<span class="muted">{{ item.baptized_parish || 'Parish not recorded' }}</span></div>
+                <div><span class="label">Confirmation</span>{{ item.confirmation_date || 'Not recorded' }}<span class="muted">{{ item.confirmation_parish || 'Parish not recorded' }}</span></div>
+                <div><span class="label">Marital status</span>{{ item.marital_status === true || item.marital_status === 'Married' ? 'Married' : 'Not married or not recorded' }}<span class="muted">{{ item.spouse_name || 'Spouse not recorded' }}</span></div>
+                <div><span class="label">Marriage</span>{{ item.marriage_date || 'Not recorded' }}<span class="muted">{{ item.marriage_parish || 'Parish not recorded' }}</span></div>
+                <div><span class="label">Education</span>{{ item.education_status || 'Not recorded' }}<span class="muted">{{ item.qualification || 'Qualification not recorded' }}</span></div>
+                <div><span class="label">Occupation</span>{{ item.job || 'Not recorded' }}<span class="muted">{{ item.workplace || 'Workplace not recorded' }}</span></div>
+                <div><span class="label">Parish associations</span>{{ item.parish_association || 'None recorded' }}</div>
+                @if (item.death_date) {
+                  <div><span class="label">Death date</span>{{ item.death_date }}</div>
+                }
+                @if (item.transfer_date) {
+                  <div><span class="label">Transfer date</span>{{ item.transfer_date }}</div>
+                }
+                @if (item.photo_url) {
+                  <div><span class="label">Photo</span><img class="member-photo" [src]="item.photo_url" [alt]="item.name + ' profile photo'"></div>
+                }
+              </div>
+            </article>
+          } @empty {
+            <p class="empty-state">No inactive members have been recorded for this family.</p>
           }
         </div>
       </mat-tab>

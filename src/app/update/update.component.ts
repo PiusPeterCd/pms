@@ -31,23 +31,23 @@ export class UpdateComponent {
   constructor(public dialog: MatDialog) {}
   onAdd(): void {
     const dialogRef = this.dialog.open(AddUnitDialog, {
-     
+      panelClass: 'update-dialog-panel'
     });
    
   }
   onUpdate(){
     const dialogRef = this.dialog.open(UpdateUnitDialog, {
-     
+      panelClass: 'update-dialog-panel'
     });
   }
   ondeleteunit(){
     const dialogRef = this.dialog.open(DeleteUnitDialog, {
-     
+      panelClass: 'update-dialog-panel'
     });
   }
   onDeleteFamily(){
     const dialogRef = this.dialog.open(DeleteFamilyDialog, {
-     
+      panelClass: 'update-dialog-panel'
     });
   }
 }

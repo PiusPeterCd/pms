@@ -1,24 +1,24 @@
-<div style="background-color: rgba(244, 238, 250, 0.733);">
-    <mat-card style="background-color: rgb(228, 222, 250); margin-top: 20px ; padding: 10px;">
+<div class="update-page">
+  <mat-card class="update-card">
         <mat-card-header>
             <mat-card-title>FAMILY UNIT</mat-card-title>
-            <mat-card-subtitle>Add or delete family unit. Also modify unit details</mat-card-subtitle>
+          <mat-card-subtitle>Add or delete family unit. Also modify unit details</mat-card-subtitle>
           </mat-card-header>
           <mat-card-actions>
-            <button style="margin-right:10px;" mat-raised-button color="primary" (click)="onAdd()">ADD NEW</button>
-            <button   style="margin-right:10px;"  mat-raised-button color="primary"  (click)="onUpdate()">UPDATE</button>
-            <a  mat-raised-button color="primary" (click)="ondeleteunit()">DELETE</a>
+            <button class="update-action" mat-raised-button (click)="onAdd()">ADD NEW</button>
+            <button class="update-action" mat-raised-button (click)="onUpdate()">UPDATE</button>
+            <button class="update-danger" mat-raised-button (click)="ondeleteunit()">DELETE</button>
           </mat-card-actions>
     </mat-card>
-    <mat-card style="background-color: rgb(228, 222, 250); margin-top: 20px ; padding: 10px;">
+    <mat-card class="update-card">
         <mat-card-header>
             <mat-card-title>FAMILY </mat-card-title>
-            <mat-card-subtitle>Add a new family or edit details of a family. Also remove a family from the respective unit.</mat-card-subtitle>
+          <mat-card-subtitle>Add a new family or edit details of a family. Also remove a family from the respective unit.</mat-card-subtitle>
           </mat-card-header>
           <mat-card-actions>
-            <a style="margin-right:10px;" mat-raised-button href="/addunit" color="primary">ADD NEW</a>
-            <a style="margin-right:10px;" mat-raised-button href="/updateunit" color="primary">UPDATE</a>
-            <a  mat-raised-button color="primary" (click)="onDeleteFamily()">DELETE</a>
+            <a class="update-action" mat-raised-button href="/addunit">ADD NEW</a>
+            <a class="update-action" mat-raised-button href="/updateunit">UPDATE</a>
+            <button class="update-danger" mat-raised-button (click)="onDeleteFamily()">DELETE</button>
           </mat-card-actions>
     </mat-card>
 </div>

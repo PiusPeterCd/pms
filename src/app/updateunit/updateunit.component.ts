@@ -75,12 +75,14 @@ export class UpdateunitComponent {
 
   openupdateoverlay(element: any){
       const dialogRef = this.dialog.open(UpdateFamilyDialog, {
-       data: element
+        data: element,
+        panelClass: 'update-dialog-panel'
       });
     }
     openupdatememberoverlay(element: any){
       const dialogRef = this.dialog.open(UpdateMemberDialog, {
-       data: element.id
+        data: element.id,
+        panelClass: 'update-dialog-panel'
       });
     }
   applyFilter(event: Event) {
