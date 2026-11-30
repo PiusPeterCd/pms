@@ -1,0 +1,95 @@
+<main class="downloads-page">
+  <header class="downloads-header">
+    <div>
+      <p class="eyebrow">Records archive</p>
+      <h1>Download Details</h1>
+    </div>
+    @if (!loading && !errorMessage) {
+      <span class="record-total">{{ families.length }} families · {{ members.length }} members</span>
+    }
+  </header>
+
+  @if (loading) {
+    <p class="state-message" role="status">Loading records...</p>
+  } @else if (errorMessage) {
+    <p class="state-message error-message" role="alert">{{ errorMessage }}</p>
+  } @else {
+    <mat-tab-group class="download-tabs">
+      <mat-tab label="Families">
+        <section class="tab-content">
+          <div class="table-toolbar">
+            <div>
+              <h2>Families</h2>
+              <p>{{ families.length }} family records</p>
+            </div>
+            <button class="download-button" mat-raised-button type="button"
+              [disabled]="!families.length"
+              (click)="downloadExcel(families, 'Families', 'family-details.xlsx')">
+              <mat-icon>download</mat-icon>
+              Download Excel
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Family ID</th><th>Family name</th><th>Family head</th><th>Unit</th><th>Members</th></tr>
+              </thead>
+              <tbody>
+                @for (family of families; track family['id']) {
+                  <tr>
+                    <td>{{ family['id'] || '—' }}</td>
+                    <td>{{ family['name'] || '—' }}</td>
+                    <td>{{ family['family_head_name'] || '—' }}</td>
+                    <td>{{ family['unitname'] || family['unitid'] || '—' }}</td>
+                    <td>{{ family['no_of_members'] ?? '—' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td class="empty-cell" colspan="5">No family records found.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </mat-tab>
+
+      <mat-tab label="Members">
+        <section class="tab-content">
+          <div class="table-toolbar">
+            <div>
+              <h2>Members</h2>
+              <p>{{ members.length }} records, including inactive members</p>
+            </div>
+            <button class="download-button" mat-raised-button type="button"
+              [disabled]="!members.length"
+              (click)="downloadExcel(members, 'Members', 'member-details.xlsx')">
+              <mat-icon>download</mat-icon>
+              Download Excel
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Member ID</th><th>Name</th><th>Family ID</th><th>Unit ID</th><th>Phone</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                @for (member of members; track member['id']) {
+                  <tr>
+                    <td>{{ member['id'] || '—' }}</td>
+                    <td>{{ member['name'] || '—' }}</td>
+                    <td>{{ member['familyid'] || '—' }}</td>
+                    <td>{{ member['unitid'] || '—' }}</td>
+                    <td>{{ member['phone'] || '—' }}</td>
+                    <td><span class="status-label" [class.inactive-status]="!isActive(member['status'])">{{ statusLabel(member['status']) }}</span></td>
+                  </tr>
+                } @empty {
+                  <tr><td class="empty-cell" colspan="6">No member records found.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </mat-tab>
+    </mat-tab-group>
+  }

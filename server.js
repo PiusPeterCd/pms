@@ -158,6 +158,63 @@ async function readJsonFile(fileName) {
 async function writeJsonFile(fileName, data) {
   await fsp.writeFile(fileName, JSON.stringify(data, null, 2), 'utf8');
 }
+
+function isParishContact(value) {
+  return isRecord(value)
+    && ['name', 'position', 'family', 'phone'].every((field) =>
+      typeof value[field] === 'string' && value[field].trim() !== ''
+    )
+    && ['member_id', 'photourl', 'mail'].every((field) =>
+      value[field] === undefined || typeof value[field] === 'string'
+    );
+}
+
+function isParishDetails(value) {
+  return isRecord(value)
+    && typeof value.name === 'string'
+    && typeof value.vicar === 'string'
+    && value.vicar.trim() !== ''
+    && ['leaders', 'coordinators'].every((field) =>
+      Array.isArray(value[field]) && value[field].every(isParishContact)
+    );
+}
+
+app.get('/parish', async (req, res) => {
+  try {
+    let parish;
+    try {
+      parish = await readJsonFile('parish.json');
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+      parish = await readJsonFile('src/assets/data/parish.json');
+    }
+
+    if (!isParishDetails(parish)) {
+      return res.status(500).json({ error: 'Invalid parish data' });
+    }
+    return res.status(200).json(parish);
+  } catch (error) {
+    console.error('Failed to read parish details:', error);
+    return res.status(500).json({ error: 'Failed to read parish details' });
+  }
+});
+
+app.put('/parish', async (req, res) => {
+  if (!isParishDetails(req.body)) {
+    return res.status(400).json({ error: 'Provide a vicar and valid leader and coordinator details.' });
+  }
+
+  try {
+    await writeJsonFile('parish.json', req.body);
+    return res.status(200).json(req.body);
+  } catch (error) {
+    console.error('Failed to save parish details:', error);
+    return res.status(500).json({ error: 'Failed to save parish details' });
+  }
+});
+
 app.get('/units', (req, res) => {
   fs.readFile('units.json', 'utf8', (err, data) => {
     if (err) {
@@ -235,6 +292,21 @@ app.get('/allfamilys', (req, res) => {
       res.status(200).json(jsonData);
     } else {
       res.status(404).json({ error: 'Data not found' });
+    }
+  });
+});
+
+app.get('/allmembers', (req, res) => {
+  fs.readFile('members.json', 'utf8', (err, data) => {
+    if (err) {
+      return res.status(500).json({ error: 'Failed to read data' });
+    }
+
+    try {
+      const jsonData = JSON.parse(data);
+      return res.status(200).json(Array.isArray(jsonData) ? jsonData : []);
+    } catch (parseError) {
+      return res.status(500).json({ error: 'Invalid members data' });
     }
   });
 });
@@ -648,4 +720,3 @@ app.put('/unit/:id', (req, res) => {
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
-

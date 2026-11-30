@@ -1,0 +1,89 @@
+{
+  "name": "Mount carmel church",
+  "vicar": "Rev Fr. Dr. Stanley Mathirapilli",
+  "leaders": [
+    {
+      "member_id": "11234",
+      "name": "Maxmin Joseph",
+      "position": "Leader",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9446486797",
+      "mail": "",
+      "family": "Pashniparambil"
+    },
+    {
+      "member_id": "11234",
+      "name": "John PM",
+      "position": "Assistant Leader & vidhyabhasa susrusha coordinator",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9495843721",
+      "mail": "",
+      "family": "Poovenkeri"
+    },
+    {
+      "member_id": "11234",
+      "name": "Biju George",
+      "position": "Secretory",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9895269261",
+      "mail": "",
+      "family": "Kuttichakkalackal"
+    },
+    {
+      "member_id": "11234",
+      "name": "Laiju Jolly",
+      "position": "Joint Secretory & Kudumba preshitha coordinator",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9995713245",
+      "mail": "",
+      "family": "Polayil"
+    },
+    {
+      "member_id": "11234",
+      "name": "Joseph TE",
+      "position": "Treasurer",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9447251454",
+      "mail": "",
+      "family": "Veliparambil"
+    }
+  ],
+  "coordinators": [
+    {
+      "member_id": "11234",
+      "name": "Midhun George",
+      "position": "Ajapalana susrusha coordinator",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9562730932",
+      "mail": "",
+      "family": "Velikkakath"
+    },
+    {
+      "member_id": "11234",
+      "name": "Joymon Joy",
+      "position": "yuvajana susrusha coordinator",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 8078528097",
+      "mail": "",
+      "family": "Nelliparambil"
+    },
+    {
+      "member_id": "11234",
+      "name": "Christeena Joseph",
+      "position": "Samoohika susrusha coordinator",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 9497276244",
+      "mail": "",
+      "family": "Thiruvathirathopill"
+    },
+    {
+      "member_id": "11234",
+      "name": "Asha Milton",
+      "position": "Almaya susrusha coordinator",
+      "photourl": "/assets/person.jpg",
+      "phone": "+91 8593822882",
+      "mail": "fff@gmail.com",
+      "family": "Alashakodath"
+    }
+  ]
+}

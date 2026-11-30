@@ -1,0 +1,128 @@
+<h2 mat-dialog-title>Update parish details</h2>
+
+@if (loading) {
+  <mat-dialog-content>
+    <p class="dialog-state">Loading parish details...</p>
+  </mat-dialog-content>
+} @else if (!loaded) {
+  <mat-dialog-content>
+    <p class="dialog-error" role="alert">{{ errorMessage }}</p>
+    <button mat-button type="button" (click)="loadParish()">Retry</button>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" [mat-dialog-close]>Cancel</button>
+  </mat-dialog-actions>
+} @else {
+  <form #parishForm="ngForm" (ngSubmit)="save(parishForm)">
+    <mat-dialog-content>
+      <label class="field-label" for="parish-vicar">Parish vicar</label>
+      <input
+        id="parish-vicar"
+        name="vicar"
+        [(ngModel)]="parish.vicar"
+        required>
+
+      <section class="contact-section" aria-labelledby="leaders-heading">
+        <div class="section-heading">
+          <div>
+            <h3 id="leaders-heading">Parish leaders</h3>
+            <p>Central committee contacts</p>
+          </div>
+          <button mat-stroked-button type="button" (click)="addContact('leaders')">Add leader</button>
+        </div>
+
+        @for (contact of parish.leaders; track contact; let index = $index) {
+          <fieldset class="contact-card">
+            <legend>Leader {{ index + 1 }}</legend>
+            <button
+              class="remove-contact"
+              type="button"
+              [attr.aria-label]="'Remove leader ' + (index + 1)"
+              (click)="removeContact('leaders', index)">Remove</button>
+            <div class="contact-grid">
+              <label>
+                Name
+                <input [name]="'leader-name-' + index" [(ngModel)]="contact.name" required>
+              </label>
+              <label>
+                Position
+                <input [name]="'leader-position-' + index" [(ngModel)]="contact.position" required>
+              </label>
+              <label>
+                Family
+                <input [name]="'leader-family-' + index" [(ngModel)]="contact.family" required>
+              </label>
+              <label>
+                Phone
+                <input [name]="'leader-phone-' + index" [(ngModel)]="contact.phone" required>
+              </label>
+              <label>
+                Email
+                <input [name]="'leader-mail-' + index" type="email" [(ngModel)]="contact.mail">
+              </label>
+            </div>
+          </fieldset>
+        } @empty {
+          <p class="empty-state">No parish leaders added.</p>
+        }
+      </section>
+
+      <section class="contact-section" aria-labelledby="coordinators-heading">
+        <div class="section-heading">
+          <div>
+            <h3 id="coordinators-heading">Ministry coordinators</h3>
+            <p>Parish ministry contacts</p>
+          </div>
+          <button mat-stroked-button type="button" (click)="addContact('coordinators')">Add coordinator</button>
+        </div>
+
+        @for (contact of parish.coordinators; track contact; let index = $index) {
+          <fieldset class="contact-card">
+            <legend>Coordinator {{ index + 1 }}</legend>
+            <button
+              class="remove-contact"
+              type="button"
+              [attr.aria-label]="'Remove coordinator ' + (index + 1)"
+              (click)="removeContact('coordinators', index)">Remove</button>
+            <div class="contact-grid">
+              <label>
+                Name
+                <input [name]="'coordinator-name-' + index" [(ngModel)]="contact.name" required>
+              </label>
+              <label>
+                Position
+                <input [name]="'coordinator-position-' + index" [(ngModel)]="contact.position" required>
+              </label>
+              <label>
+                Family
+                <input [name]="'coordinator-family-' + index" [(ngModel)]="contact.family" required>
+              </label>
+              <label>
+                Phone
+                <input [name]="'coordinator-phone-' + index" [(ngModel)]="contact.phone" required>
+              </label>
+              <label>
+                Email
+                <input [name]="'coordinator-mail-' + index" type="email" [(ngModel)]="contact.mail">
+              </label>
+            </div>
+          </fieldset>
+        } @empty {
+          <p class="empty-state">No ministry coordinators added.</p>
+        }
+
+      </section>
+
+      @if (errorMessage) {
+        <p class="dialog-error" role="alert">{{ errorMessage }}</p>
+      }
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+      <button class="dialog-primary" mat-raised-button type="submit" [disabled]="parishForm.invalid || saving">
+        {{ saving ? 'Saving...' : 'Save parish details' }}
+      </button>
+      <button class="dialog-secondary" mat-button type="button" [mat-dialog-close] [disabled]="saving">Cancel</button>
+    </mat-dialog-actions>
+  </form>
+}

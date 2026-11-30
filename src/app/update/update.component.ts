@@ -17,6 +17,7 @@ import { AddUnitDialog } from './add.unit.component';
 import { UpdateUnitDialog } from './update.unit.component';
 import { DeleteUnitDialog } from './delete.unit.component';
 import { DeleteFamilyDialog } from './delete.family.component';
+import { ParishDetailsDialog } from './parish-details-dialog.component';
 
 @Component({
   selector: 'app-update',
@@ -48,6 +49,13 @@ export class UpdateComponent {
   onDeleteFamily(){
     const dialogRef = this.dialog.open(DeleteFamilyDialog, {
       panelClass: 'update-dialog-panel'
+    });
+  }
+  onUpdateParish(): void {
+    this.dialog.open(ParishDetailsDialog, {
+      panelClass: 'update-dialog-panel',
+      width: '900px',
+      maxWidth: '95vw'
     });
   }
 }

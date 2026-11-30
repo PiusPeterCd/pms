@@ -2,7 +2,7 @@
   <header class="brand-name">
     <div class="brand-bar">
       <a class="brand-link" routerLink="/" aria-label="Carmel Connect home">
-        <img src="/assets/church1.jpg" alt="">
+        <img src="/assets/logo.png" alt="">
         <span>Carmel Connect</span>
       </a>
       <span class="brand-location">Mount Carmel Church · Mamangalam</span>
@@ -12,6 +12,7 @@
       @if (commonService.isAdmin()) {
         <a routerLink="/addunit" routerLinkActive="active">Add family</a>
         <a routerLink="/updateunit" routerLinkActive="active">Manage records</a>
+        <a routerLink="/downloads" routerLinkActive="active">Download Details</a>
       }
       @if (commonService.userRole()) {
         <div class="account-menu">

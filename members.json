@@ -1744,60 +1744,6 @@
     "status": "1"
   },
   {
-    "id": "14611",
-    "familyid": "1461",
-    "unitid": "146",
-    "name": "abc",
-    "dob": "26/03/2025",
-    "gender": "M",
-    "phone": "7868776532",
-    "mail": "",
-    "baptized_date": "11/03/2025",
-    "baptized_parish": "",
-    "confirmation_date": "24/03/2025",
-    "confirmation_parish": "",
-    "father": "xyz",
-    "mother": "abc",
-    "marital_status": true,
-    "spouse_name": "xys",
-    "marriage_date": "27/03/2025",
-    "marriage_parish": "mcc",
-    "education_status": "Graduate",
-    "qualification": "mbbs",
-    "workplace": "renai",
-    "job": "Doctor",
-    "parish_association": "",
-    "photo_url": "",
-    "status": "1"
-  },
-  {
-    "id": "14612",
-    "familyid": "1461",
-    "unitid": "146",
-    "name": "xyz",
-    "dob": "19/03/2025",
-    "gender": "F",
-    "phone": "854333344",
-    "mail": "",
-    "baptized_date": "",
-    "baptized_parish": "",
-    "confirmation_date": "",
-    "confirmation_parish": "",
-    "father": "",
-    "mother": "",
-    "marital_status": false,
-    "spouse_name": "",
-    "marriage_date": "",
-    "marriage_parish": "",
-    "education_status": "",
-    "qualification": "",
-    "workplace": "",
-    "job": "",
-    "parish_association": "",
-    "photo_url": "",
-    "status": "1"
-  },
-  {
     "id": "134281",
     "familyid": "13428",
     "unitid": "134",
@@ -17551,7 +17497,8 @@
     "job": "SOFTWERE ENGENEER",
     "marital_status": true,
     "spouse_name": "FEBY THANKACHAN",
-    "marriage_date": "15/09/2018"
+    "marriage_date": "15/09/2018",
+    "marriage_parish": "st antonys,alapuzha diocese"
   },
   {
     "familyid": "13413",
@@ -17570,6 +17517,10 @@
     "status": "3",
     "marital_status": true,
     "spouse_name": "JITHIN DAGI",
-    "marriage_date": "23/O5/2023"
+    "marriage_date": "23/O5/2023",
+    "baptized_parish": "mount carmel church mamangalam",
+    "confirmation_parish": "mount carmel church mamangalam",
+    "qualification": "BDS",
+    "marriage_parish": "st antonys,arimboor,trissur"
   }
 ]

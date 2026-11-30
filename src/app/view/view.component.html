@@ -7,8 +7,8 @@
     </div>
     <div class="overview-stats">
       <div><strong>{{ blocks.length }}</strong><span>Blocks</span></div>
-      <div><strong>{{ parish?.leaders?.length || 0 }}</strong><span>Committee</span></div>
-      <div><strong>{{ parish?.coordinators?.length || 0 }}</strong><span>Ministries</span></div>
+      <div><strong>{{ parish.leaders.length }}</strong><span>Committee</span></div>
+      <div><strong>{{ parish.coordinators.length }}</strong><span>Ministries</span></div>
     </div>
   </section>
 
@@ -65,13 +65,16 @@
         <h3>Parish leadership</h3>
       </div>
       <div class="leadership-list">
+        @if (parishError) {
+          <p class="empty-state" role="alert">{{ parishError }}</p>
+        }
         <div class="vicar-card">
           <span class="role-label">Parish Vicar</span>
-          <strong>{{ parish?.vicar || 'Loading...' }}</strong>
+          <strong>{{ parishError ? 'Unavailable' : (parish.vicar || 'Loading...') }}</strong>
         </div>
 
         <p class="group-label">Central committee</p>
-        @for (item of parish?.leaders ?? []; track item) {
+        @for (item of parish.leaders; track item) {
           <div class="person-item">
             <img [src]="item.photourl" [alt]="item.name">
             <div>
@@ -83,7 +86,7 @@
         }
 
         <p class="group-label">Ministry coordinators</p>
-        @for (item of parish?.coordinators ?? []; track item) {
+        @for (item of parish.coordinators; track item) {
           <div class="person-item">
             <img [src]="item.photourl" [alt]="item.name">
             <div>

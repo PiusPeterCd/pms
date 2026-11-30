@@ -5,6 +5,7 @@ import { DetailsComponent } from './details/details.component';
 import { FamilyComponent } from './family/family.component';
 import { AddunitComponent } from './addunit/addunit.component';
 import { UpdateunitComponent } from './updateunit/updateunit.component';
+import { DownloadsComponent } from './downloads/downloads.component';
 
 const routeConfig: Routes = [
     {
@@ -33,6 +34,10 @@ const routeConfig: Routes = [
       path: 'updateunit',
       component: UpdateunitComponent,
       title: 'Update Family details'
+    },{
+      path: 'downloads',
+      component: DownloadsComponent,
+      title: 'Download Details'
     }
   ];
   

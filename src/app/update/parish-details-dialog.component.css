@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  width: min(860px, 90vw);
+}
+
+mat-dialog-content {
+  max-height: 72vh;
+}
+
+.field-label,
+.contact-grid label {
+  display: block;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-label {
+  margin-bottom: 6px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 11px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  color: #1f2937;
+  font: inherit;
+}
+
+input:focus {
+  border-color: #2f6b40;
+  outline: 2px solid rgba(47, 107, 64, 0.14);
+}
+
+.contact-section {
+  margin-top: 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  color: #2f3e46;
+  font-size: 17px;
+}
+
+.section-heading p {
+  margin: 3px 0 0;
+  color: #667085;
+  font-size: 12px;
+}
+
+.contact-card {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 18px 14px 14px;
+  border: 1px solid #e2e8e3;
+  border-radius: 8px;
+}
+
+.contact-card legend {
+  padding: 0 6px;
+  color: #2f6b40;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.remove-contact {
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  padding: 3px 6px;
+  border: 0;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.empty-state,
+.dialog-state {
+  color: #667085;
+  font-size: 13px;
+}
+
+.dialog-error {
+  color: #b42318;
+  font-size: 13px;
+}
+
+.dialog-primary {
+  --mdc-protected-button-container-color: #2f6b40;
+  --mdc-protected-button-label-text-color: #fff;
+}
+
+@media (max-width: 600px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+}

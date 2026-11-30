@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, Subject, tap } from 'rxjs';
+import { ParishDetails } from './parish';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
   private apiUrl = 'http://localhost:3000'; // Replace with your API URL
+  readonly parishUpdates = new Subject<ParishDetails>();
 
   constructor(private http: HttpClient) { }
 
@@ -57,6 +59,16 @@ export class ApiService {
   }
   getallFamily(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/allfamilys/`);
+  }
+  getAllMembers(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/allmembers`);
+  }
+  getParish(): Observable<ParishDetails> {
+    return this.http.get<ParishDetails>(`${this.apiUrl}/parish`);
+  }
+  updateParish(parish: ParishDetails): Observable<ParishDetails> {
+    return this.http.put<ParishDetails>(`${this.apiUrl}/parish`, parish)
+      .pipe(tap(updatedParish => this.parishUpdates.next(updatedParish)));
   }
   getFamilyDetails(id:string): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/familydetails/${id}`);

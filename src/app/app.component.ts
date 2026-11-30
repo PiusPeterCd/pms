@@ -14,7 +14,6 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet,HomeComponent,ViewComponent,RouterModule,MatIconModule,HttpClientModule,FormsModule],
-  providers:[CommonService,ApiService],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
