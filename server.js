@@ -62,8 +62,17 @@ const cors = require('cors');
 const fs = require('fs');
 const fsp = fs.promises;
 const crypto = require('crypto');
+const os = require('os');
+const path = require('path');
 const app = express();
-const port = 3000;
+const port = Number(process.env.PORT) || 3000;
+const dataDirectory = path.resolve(
+  process.env.PMS_DATA_DIR
+    || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'PMS', 'data')
+);
+const seedDirectory = path.resolve(process.env.PMS_SEED_DATA_DIR || __dirname);
+const webDirectory = path.resolve(process.env.PMS_WEB_DIR || path.join(__dirname, 'dist', 'pms', 'browser'));
+const dataFiles = ['units.json', 'family.json', 'members.json', 'parish.json'];
 
 app.use(bodyParser.json());
 app.use(cors());
@@ -150,13 +159,43 @@ function hasRequiredFields(value, fields) {
   return isRecord(value) && fields.every((field) => String(value[field] ?? '').trim() !== '');
 }
 
+function dataFile(fileName) {
+  return path.join(dataDirectory, fileName);
+}
+
+function readDataFile(fileName, ...args) {
+  return fs.readFile(dataFile(fileName), ...args);
+}
+
+function writeDataFile(fileName, ...args) {
+  return fs.writeFile(dataFile(fileName), ...args);
+}
+
 async function readJsonFile(fileName) {
-  const data = await fsp.readFile(fileName, 'utf8');
+  const data = await fsp.readFile(dataFile(fileName), 'utf8');
   return JSON.parse(data);
 }
 
 async function writeJsonFile(fileName, data) {
-  await fsp.writeFile(fileName, JSON.stringify(data, null, 2), 'utf8');
+  await fsp.writeFile(dataFile(fileName), JSON.stringify(data, null, 2), 'utf8');
+}
+
+async function initializeDataDirectory() {
+  await fsp.mkdir(dataDirectory, { recursive: true });
+
+  for (const fileName of dataFiles) {
+    const destination = dataFile(fileName);
+    try {
+      await fsp.access(destination);
+      continue;
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+    }
+
+    await fsp.copyFile(path.join(seedDirectory, fileName), destination);
+  }
 }
 
 function isParishContact(value) {
@@ -181,16 +220,7 @@ function isParishDetails(value) {
 
 app.get('/parish', async (req, res) => {
   try {
-    let parish;
-    try {
-      parish = await readJsonFile('parish.json');
-    } catch (error) {
-      if (error.code !== 'ENOENT') {
-        throw error;
-      }
-      parish = await readJsonFile('src/assets/data/parish.json');
-    }
-
+    const parish = await readJsonFile('parish.json');
     if (!isParishDetails(parish)) {
       return res.status(500).json({ error: 'Invalid parish data' });
     }
@@ -216,7 +246,7 @@ app.put('/parish', async (req, res) => {
 });
 
 app.get('/units', (req, res) => {
-  fs.readFile('units.json', 'utf8', (err, data) => {
+  readDataFile('units.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -231,7 +261,7 @@ app.get('/units', (req, res) => {
 
 app.get('/unitsbyblock/:id', (req, res) => {
   const id = req.params.id;
-  fs.readFile('units.json', 'utf8', (err, data) => {
+  readDataFile('units.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -256,7 +286,7 @@ app.get('/unitsbyblock/:id', (req, res) => {
 app.get('/familys/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('family.json', 'utf8', (err, data) => {
+  readDataFile('family.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -280,7 +310,7 @@ app.get('/familys/:id', (req, res) => {
 app.get('/allfamilys', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('family.json', 'utf8', (err, data) => {
+  readDataFile('family.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -297,7 +327,7 @@ app.get('/allfamilys', (req, res) => {
 });
 
 app.get('/allmembers', (req, res) => {
-  fs.readFile('members.json', 'utf8', (err, data) => {
+  readDataFile('members.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -314,7 +344,7 @@ app.get('/allmembers', (req, res) => {
 app.get('/familymembers/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('members.json', 'utf8', (err, data) => {
+  readDataFile('members.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -340,7 +370,7 @@ app.get('/familymembers/:id', (req, res) => {
 app.get('/unit/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('units.json', 'utf8', (err, data) => {
+  readDataFile('units.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -362,7 +392,7 @@ app.get('/unit/:id', (req, res) => {
 app.get('/familydetails/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('family.json', 'utf8', (err, data) => {
+  readDataFile('family.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -384,7 +414,7 @@ app.get('/familydetails/:id', (req, res) => {
 app.get('/unitmembers/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('members.json', 'utf8', (err, data) => {
+  readDataFile('members.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -412,7 +442,7 @@ app.get('/unitmembers/:id', (req, res) => {
 app.get('/members/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('members.json', 'utf8', (err, data) => {
+  readDataFile('members.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -437,7 +467,7 @@ app.post('/addunit', (req, res) => {
   if (!hasRequiredFields(newData, ['id', 'name', 'block_no'])) {
     return res.status(400).json({ error: 'id, name, and block_no are required' });
   }
-  fs.readFile('units.json', 'utf8', (err, rdata) => {
+  readDataFile('units.json', 'utf8', (err, rdata) => {
   if (err) {
     return res.status(500).json({ error: 'Failed to read data' });
   }
@@ -456,7 +486,7 @@ app.post('/addunit', (req, res) => {
 
   // Add the new data
   jsonData.push(newData);
-  fs.writeFile('units.json', JSON.stringify(jsonData, null, 2), (err) => {
+  writeDataFile('units.json', JSON.stringify(jsonData, null, 2), (err) => {
     if (err) {
       return res.status(500).send('Error writing to file');
     }
@@ -470,7 +500,7 @@ app.post('/addfamily', (req, res) => {
   if (!hasRequiredFields(newData, ['id', 'unitid', 'name'])) {
     return res.status(400).json({ error: 'id, unitid, and name are required' });
   }
-  fs.readFile('family.json', 'utf8', (err, rdata) => {
+  readDataFile('family.json', 'utf8', (err, rdata) => {
   if (err) {
     return res.status(500).json({ error: 'Failed to read data' });
   }
@@ -487,7 +517,7 @@ app.post('/addfamily', (req, res) => {
     return res.status(409).json({ error: 'A family with this id already exists' });
   }
 
-  fs.readFile('units.json', 'utf8', (unitError, unitData) => {
+  readDataFile('units.json', 'utf8', (unitError, unitData) => {
     if (unitError) {
       return res.status(500).json({ error: 'Failed to read unit data' });
     }
@@ -505,7 +535,7 @@ app.post('/addfamily', (req, res) => {
 
   // Add the new data
   jsonData.push(newData);
-  fs.writeFile('family.json', JSON.stringify(jsonData, null, 2), (err) => {
+  writeDataFile('family.json', JSON.stringify(jsonData, null, 2), (err) => {
     if (err) {
       return res.status(500).send('Error writing to file');
     }
@@ -520,7 +550,7 @@ app.post('/addmember', (req, res) => {
   if (!hasRequiredFields(newData, ['id', 'familyid', 'unitid', 'name'])) {
     return res.status(400).json({ error: 'id, familyid, unitid, and name are required' });
   }
-  fs.readFile('members.json', 'utf8', (err, rdata) => {
+  readDataFile('members.json', 'utf8', (err, rdata) => {
   if (err) {
     return res.status(500).json({ error: 'Failed to read data' });
   }
@@ -539,7 +569,7 @@ app.post('/addmember', (req, res) => {
 
   // Add the new data
   jsonData.push(newData);
-  fs.writeFile('members.json', JSON.stringify(jsonData, null, 2), (err) => {
+  writeDataFile('members.json', JSON.stringify(jsonData, null, 2), (err) => {
     if (err) {
       return res.status(500).send('Error writing to file');
     }
@@ -604,7 +634,7 @@ app.delete('/deletefamily/:id', (req, res) => {
 app.delete('/deletemember/:id', (req, res) => {
   const id = req.params.id;
 
-  fs.readFile('members.json', 'utf8', (err, data) => {
+  readDataFile('members.json', 'utf8', (err, data) => {
     if (err) {
       return res.status(500).json({ error: 'Failed to read data' });
     }
@@ -621,7 +651,7 @@ app.delete('/deletemember/:id', (req, res) => {
       return res.status(404).json({ error: 'Member not found' });
     }
     records = records.filter(record => record.id !== id);
-    fs.writeFile('members.json', JSON.stringify(records, null, 2), 'utf8', (err) => { 
+    writeDataFile('members.json', JSON.stringify(records, null, 2), 'utf8', (err) => {
       if (err) { 
         return res.status(500).send({ message: 'Error writing file', err }); 
       }
@@ -635,7 +665,7 @@ app.put('/unit/:id', (req, res) => {
   const newData = req.body;
 
   // Read the existing JSON file
-  fs.readFile('units.json', 'utf8', (err, data) => {
+  readDataFile('units.json', 'utf8', (err, data) => {
       if (err) {
           console.error('Error reading the file:', err);
           return res.status(500).send('Error reading the file');
@@ -649,7 +679,7 @@ app.put('/unit/:id', (req, res) => {
       }
 
       // Write the updated JSON array back to the file
-      fs.writeFile('units.json', JSON.stringify(jsonArray, null, 2), (err) => {
+      writeDataFile('units.json', JSON.stringify(jsonArray, null, 2), (err) => {
           if (err) {
               console.error('Error writing to the file:', err);
               return res.status(500).send('Error writing to the file');
@@ -664,7 +694,7 @@ app.put('/unit/:id', (req, res) => {
     const newData = req.body;
   
     // Read the existing JSON file
-    fs.readFile('members.json', 'utf8', (err, data) => {
+    readDataFile('members.json', 'utf8', (err, data) => {
         if (err) {
             console.error('Error reading the file:', err);
             return res.status(500).send('Error reading the file');
@@ -678,7 +708,7 @@ app.put('/unit/:id', (req, res) => {
         }
   
         // Write the updated JSON array back to the file
-        fs.writeFile('members.json', JSON.stringify(jsonArray, null, 2), (err) => {
+        writeDataFile('members.json', JSON.stringify(jsonArray, null, 2), (err) => {
             if (err) {
                 console.error('Error writing to the file:', err);
                 return res.status(500).send('Error writing to the file');
@@ -693,7 +723,7 @@ app.put('/unit/:id', (req, res) => {
       const newData = req.body;
     
       // Read the existing JSON file
-      fs.readFile('family.json', 'utf8', (err, data) => {
+      readDataFile('family.json', 'utf8', (err, data) => {
           if (err) {
               console.error('Error reading the file:', err);
               return res.status(500).send('Error reading the file');
@@ -707,7 +737,7 @@ app.put('/unit/:id', (req, res) => {
           }
     
           // Write the updated JSON array back to the file
-          fs.writeFile('family.json', JSON.stringify(jsonArray, null, 2), (err) => {
+          writeDataFile('family.json', JSON.stringify(jsonArray, null, 2), (err) => {
               if (err) {
                   console.error('Error writing to the file:', err);
                   return res.status(500).send('Error writing to the file');
@@ -717,6 +747,27 @@ app.put('/unit/:id', (req, res) => {
         });
       });
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
-});
+if (process.env.PMS_SERVE_WEB === '1') {
+ app.use(express.static(webDirectory));
+ app.get('*', (req, res) => res.sendFile(path.join(webDirectory, 'index.html')));
+}
+
+function startServer() {
+ return initializeDataDirectory().then(() => new Promise((resolve, reject) => {
+   const server = app.listen(port, '127.0.0.1', () => {
+     console.log(`Server running at http://localhost:${port}`);
+     console.log(`Using persistent data directory: ${dataDirectory}`);
+     resolve(server);
+   });
+   server.once('error', reject);
+ }));
+}
+
+if (require.main === module) {
+ startServer().catch((error) => {
+   console.error('Failed to start server:', error);
+   process.exitCode = 1;
+ });
+}
+
+module.exports = { startServer };

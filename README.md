@@ -14,6 +14,16 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
+## Persistent data
+
+The Node server stores mutable parish data outside the application folder. On Windows, the default location is `%LOCALAPPDATA%\PMS\data`. Set `PMS_DATA_DIR` to use a different persistent location.
+
+On first start, the server copies `units.json`, `family.json`, `members.json`, and `parish.json` from the directory containing `server.js` into the data directory. Existing files are never replaced, so app updates do not overwrite saved data. Keep those seed JSON files with the packaged server for new installations, and back up the persistent data directory separately. `PMS_SEED_DATA_DIR` can point to a different directory containing the seed files.
+
+## Package for Windows
+
+Run `npm run package:win` to create the Windows x64 installer at `release-installer/Carmel-Connect-Setup-0.0.0.exe`. It installs Carmel Connect, opens the app in the default browser, and leaves the local server available from the system tray until you choose **Exit**. The installer is unsigned, so Windows may show a security warning.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).

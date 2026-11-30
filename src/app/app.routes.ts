@@ -11,12 +11,12 @@ const routeConfig: Routes = [
     {
       path: '',
       component: HomeComponent,
-      title: 'Home page'
+      title: 'Carmel Connect'
     },
     {
         path: 'home',
         component: HomeComponent,
-        title: 'Home page'
+        title: 'Carmel Connect'
       },
     {
       path: 'details/:id',

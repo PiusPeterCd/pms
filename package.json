@@ -1,15 +1,68 @@
 {
   "name": "pms",
   "version": "0.0.0",
+  "main": "electron-main.cjs",
   "scripts": {
     "ng": "ng",
     "start": "concurrently \"npm run start-node\" \"npm run start-angular\"",
     "start-node": "node server.js",
     "start-angular": "ng serve",
     "build": "ng build",
+    "package:win": "npm run build && electron-builder --win nsis",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:pms": "node dist/pms/server/server.mjs"
+  },
+  "build": {
+    "appId": "org.mountcarmel.pms",
+    "productName": "Carmel Connect",
+    "directories": {
+      "output": "release-installer"
+    },
+    "files": [
+      "electron-main.cjs",
+      "server.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/pms/browser",
+        "to": "web"
+      },
+      {
+        "from": "units.json",
+        "to": "data-seed/units.json"
+      },
+      {
+        "from": "family.json",
+        "to": "data-seed/family.json"
+      },
+      {
+        "from": "members.json",
+        "to": "data-seed/members.json"
+      },
+      {
+        "from": "parish.json",
+        "to": "data-seed/parish.json"
+      },
+      {
+        "from": "src/assets/logo.png",
+        "to": "logo.png"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "Carmel-Connect-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Carmel Connect",
+      "deleteAppDataOnUninstall": false
+    }
   },
   "private": true,
   "dependencies": {
@@ -46,6 +99,8 @@
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
     "concurrently": "^9.1.2",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.18.0",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

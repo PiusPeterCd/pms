@@ -2,6 +2,8 @@
 
 # Compiled output
 /dist
+/release
+/release-installer
 /tmp
 /out-tsc
 /bazel-out

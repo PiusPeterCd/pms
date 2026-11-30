@@ -7,7 +7,7 @@ import { ParishDetails } from './parish';
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = 'http://localhost:3000'; // Replace with your API URL
+  private apiUrl = 'http://127.0.0.1:3000';
   readonly parishUpdates = new Subject<ParishDetails>();
 
   constructor(private http: HttpClient) { }
